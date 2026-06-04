@@ -15,6 +15,35 @@ local Tab = Window:MakeTab({
 	Icon = "rbxassetid://4483345998",
 	PremiumOnly = false
 })
+local KillCount = 0
+
+local KillLabel = Tab:AddLabel("Great Droid Kills: 0")
+
+task.spawn(function()
+    local LastDead = false
+
+    while task.wait(0.5) do
+        local Boss = workspace:FindFirstChild("World Mobs")
+            and workspace["World Mobs"]:FindFirstChild("Event Mobs")
+            and workspace["World Mobs"]["Event Mobs"]:FindFirstChild("Great Droid")
+
+        if Boss then
+            local Humanoid = Boss:FindFirstChildOfClass("Humanoid")
+
+            if Humanoid then
+                if Humanoid.Health <= 0 then
+                    if not LastDead then
+                        LastDead = true
+                        KillCount = KillCount + 1
+                        KillLabel:Set("Great Droid Kills: "..KillCount)
+                    end
+                else
+                    LastDead = false
+                end
+            end
+        end
+    end
+end)
 Tab:AddToggle({
 				Name = "Auto Play Again",
 				Default = true,
