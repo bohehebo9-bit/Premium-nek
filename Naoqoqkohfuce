@@ -23,7 +23,7 @@ Tab:AddToggle({
 
 					task.spawn(function()
 						while getgenv().AutoPlayAgain do
-							task.wait(5.8)
+							task.wait(7.8)
 
 							local atom = workspace:FindFirstChild("World Mobs")
 							atom = atom and atom:FindFirstChild("Event Mobs")
@@ -122,7 +122,7 @@ end)
 local AutoGodmode = false
 local mainConnection
 
-local HEIGHT_ABOVE = 8.8
+local HEIGHT_ABOVE = 9.22
 
 Tab:AddToggle({
     Name = "Auto Skill + Godmode V2 (Chạy Liên Tục)",
