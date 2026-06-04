@@ -15,84 +15,53 @@ local Tab = Window:MakeTab({
 	Icon = "rbxassetid://4483345998",
 	PremiumOnly = false
 })
-local AutoStartEnabled = false
-local lastBossHealth = 0
-local isWaitingForDeath = false
-
 Tab:AddToggle({
-    Name = "Auto Start Play",
-    Default = True,
-    Callback = function(Value)
-        AutoStartEnabled = Value
-        isWaitingForDeath = false
-        OrionLib:MakeNotification({
-            Name = "Auto Start",
-            Content = Value and "Đã BẬT Auto Start Play" or "Đã TẮT Auto Start Play",
-            Image = "rbxassetid://4483345998",
-            Time = 3
-        })
-    end    
-})
+				Name = "Auto Play Again",
+				Default = true,
+				Callback = function(Value)
+					getgenv().AutoPlayAgain = Value
 
--- ==================== AUTO START LOGIC ====================
+					task.spawn(function()
+						while getgenv().AutoPlayAgain do
+							task.wait(5.8)
 
-local bossName = "Great Droid"
-local bossFolder = workspace["World Mobs"]["Event Mobs"]
+							local atom = workspace:FindFirstChild("World Mobs")
+							atom = atom and atom:FindFirstChild("Event Mobs")
+							atom = atom and atom:FindFirstChild("Great Droid")
 
-local function startDungeon()
-    pcall(function()
-        game:GetService("ReplicatedStorage")
-            :WaitForChild("Packages")
-            :WaitForChild("_Index")
-            :WaitForChild("sleitnick_knit@1.4.7")
-            :WaitForChild("knit")
-            :WaitForChild("Services")
-            :WaitForChild("DungeonLobbyService")
-            :WaitForChild("RF")
-            :WaitForChild("StartDungeon")
-            :InvokeServer()
-    end)
-end
+							local dead = false
 
-spawn(function()
-    while true do
-        if AutoStartEnabled then
-            local boss = bossFolder:FindFirstChild(bossName)
-            
-            if boss then
-                local humanoid = boss:FindFirstChildOfClass("Humanoid")
-                
-                if humanoid then
-                    local currentHealth = humanoid.Health
-                    local maxHealth = humanoid.MaxHealth
-                    
-                    -- Phát hiện boss mới spawn (đầy máu)
-                    if currentHealth >= maxHealth * 0.95 and not isWaitingForDeath then
-                        isWaitingForDeath = true
-                        lastBossHealth = currentHealth
-                        print("[Auto Start] Đã phát hiện boss mới spawn")
-                    end
-                    
-                    -- Boss chết (máu về 0)
-                    if isWaitingForDeath and currentHealth <= 0 then
-                        print("[Auto Start] Boss đã chết → Chờ 3 giây để Start Dungeon")
-                        wait(3)
-                        startDungeon()
-                        isWaitingForDeath = false  -- Reset để chờ boss tiếp theo
-                    end
-                end
-            else
-                -- Không có boss → reset trạng thái
-                if isWaitingForDeath then
-                    isWaitingForDeath = false
-                end
-            end
-        end
-        wait(0.5)  -- Check nhanh hơn một chút
-    end
-end)
+							if atom and atom:FindFirstChild("Humanoid") then
+								if atom.Humanoid.Health <= 0 then
+									dead = true
+								end
+							else
+								dead = true
+							end
 
-OrionLib:Init()
+							if dead then
+								-- Skill 2 charge + release
+								pcall(function()
+									game.ReplicatedStorage.Remotes.SkillRemote:FireServer(unpack(chargeArgs))
+									task.wait(1)
+									game.ReplicatedStorage.Remotes.SkillRemote:FireServer(unpack(releaseArgs))
+								end)
+
+								task.wait(3)
+
+								-- Start Dungeon mới
+								pcall(function()
+									game:GetService("ReplicatedStorage")
+									.Packages._Index["sleitnick_knit@1.4.7"]
+									.knit.Services.DungeonLobbyService.RF.StartDungeon
+									:InvokeServer()
+								end)
+							end
+						end
+					end)
+				end
+			})
+
 local SelectedTool = 2
 local AutoEquipTools = false
 
