@@ -46,7 +46,7 @@ task.spawn(function()
 end)
 Tab:AddToggle({
 				Name = "Auto Play Again",
-				Default = true,
+				Default = True,
 				Callback = function(Value)
 					getgenv().AutoPlayAgain = Value
 
@@ -105,7 +105,7 @@ local Dropdown = Tab:AddDropdown({
 
 Tab:AddToggle({
 	Name = "Auto EquipTools",
-	Default = false,
+	Default = True,
 	Callback = function(Value)
 		AutoEquipTools = Value
 
@@ -148,7 +148,7 @@ player.CharacterAdded:Connect(function(newChar)
     hrp = newChar:WaitForChild("HumanoidRootPart")
 end)
 
-local AutoGodmode = false
+local AutoGodmode = True
 local mainConnection
 
 local HEIGHT_ABOVE = 9.22
@@ -234,7 +234,7 @@ Tab:AddToggle({
         end
     end
 })
-local AutoLoc = false
+local AutoLoc = True
 
 Tab:AddToggle({
 	Name = "Auto Lộc",
@@ -272,7 +272,7 @@ Tab:AddToggle({
 		end
 	end
 })
-local AutoSkillXanh = false
+local AutoSkillXanh = True
 
 Tab:AddToggle({
 	Name = "Auto Skill Xanh",
@@ -320,6 +320,8 @@ Tab:AddToggle({
 		end
 	end
 })
+local AutoKillscroid = True
+
 Tab:AddToggle({
     Name = "Auto kill scroid",
     Default = True,
@@ -539,11 +541,11 @@ Tab:AddToggle({
         end)
     end
 })
-local AutoNextArea = True
+local AutoNextArea = true
 
 Tab:AddToggle({
     Name = "Auto Next Area",
-    Default = True,
+    Default = true,
     Callback = function(Value)
         AutoNextArea = Value
 
