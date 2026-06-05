@@ -44,9 +44,10 @@ task.spawn(function()
         end
     end
 end)
+
 Tab:AddToggle({
 				Name = "Auto Play Again",
-				Default = True,
+				Default = true,
 				Callback = function(Value)
 					getgenv().AutoPlayAgain = Value
 
@@ -92,7 +93,7 @@ Tab:AddToggle({
 			})
 
 local SelectedTool = 2
-local AutoEquipTools = false
+local AutoEquipTools = true
 
 local Dropdown = Tab:AddDropdown({
 	Name = "Auto equiptools dls",
@@ -105,7 +106,7 @@ local Dropdown = Tab:AddDropdown({
 
 Tab:AddToggle({
 	Name = "Auto EquipTools",
-	Default = True,
+	Default = true,
 	Callback = function(Value)
 		AutoEquipTools = Value
 
@@ -148,14 +149,14 @@ player.CharacterAdded:Connect(function(newChar)
     hrp = newChar:WaitForChild("HumanoidRootPart")
 end)
 
-local AutoGodmode = True
+local AutoGodmode = true
 local mainConnection
 
 local HEIGHT_ABOVE = 9.22
 
 Tab:AddToggle({
     Name = "Auto Skill + Godmode V2 (Chạy Liên Tục)",
-    Default = True,
+    Default = true,
     Callback = function(Value)
         AutoGodmode = Value
         
@@ -234,11 +235,11 @@ Tab:AddToggle({
         end
     end
 })
-local AutoLoc = True
+local AutoLoc = true
 
 Tab:AddToggle({
 	Name = "Auto Lộc",
-	Default = True,
+	Default = true,
 	Callback = function(Value)
 		AutoLoc = Value
 
@@ -272,11 +273,11 @@ Tab:AddToggle({
 		end
 	end
 })
-local AutoSkillXanh = True
+local AutoSkillXanh = true
 
 Tab:AddToggle({
 	Name = "Auto Skill Xanh",
-	Default = True,
+	Default = true,
 	Callback = function(Value)
 		AutoSkillXanh = Value
 
@@ -320,11 +321,11 @@ Tab:AddToggle({
 		end
 	end
 })
-local AutoKillscroid = True
+local AutoKillscroid = true
 
 Tab:AddToggle({
     Name = "Auto kill scroid",
-    Default = True,
+    Default = true,
     Callback = function(Value)
         AutoKill = Value
 
@@ -379,11 +380,11 @@ Tab:AddToggle({
         end)
     end
 })
-local AutoPhePha = True
+local AutoPhePha = true
 
 Tab:AddToggle({
 	Name = "Auto biến hình",
-	Default = True,
+	Default = true,
 	Callback = function(Value)
 		AutoPhePha = Value
 
@@ -451,11 +452,11 @@ Tab:AddToggle({
 		end)
 	end
 })
-local AutoDanh = True
+local AutoDanh = true
 
 Tab:AddToggle({
     Name = "Auto đánh",
-    Default = True,
+    Default = true,
     Callback = function(Value)
         AutoDanh = Value
 
@@ -496,11 +497,11 @@ Tab:AddToggle({
         end)
     end
 })
-local AutoEnergyBallGreta = True
+local AutoEnergyBallGreta = true
 
 Tab:AddToggle({
     Name = "Auto enery ball Greta",
-    Default = True,
+    Default = true,
     Callback = function(Value)
         AutoEnergyBallGreta = Value
 
